@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>stardust wishlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="page">
+  <header class="header">
+    <p class="eyebrow" id="modeLabel">gifting view</p>
+    <h1 class="title" id="listTitle">a little wishlist</h1>
+    <p class="subtitle">tap a star to claim it &mdash; no one else will see your name</p>
+    <button class="mode-toggle" id="modeToggle">this is my wishlist</button>
+  </header>
+
+  <div class="list" id="list"></div>
+
+  <button class="add-btn" id="addBtn">+ add a wish</button>
+</div>
+
+<div class="overlay" id="formOverlay">
+  <form class="wish-form" id="wishForm">
+    <h2 class="form-title">add a wish</h2>
+
+    <label>what is it?
+      <input type="text" id="fName" required placeholder="the thing you want" />
+    </label>
+
+    <label>link <span class="optional">(optional)</span>
+      <input type="url" id="fLink" placeholder="https://..." />
+    </label>
+
+    <label>image url <span class="optional">(optional)</span>
+      <input type="url" id="fImage" placeholder="https://..." />
+    </label>
+
+    <label>price <span class="optional">(optional)</span>
+      <input type="text" id="fPrice" placeholder="$--" />
+    </label>
+
+    <label>how much do you want it?
+      <select id="fPriority">
+        <option value="1">would be nice</option>
+        <option value="2" selected>really want this</option>
+        <option value="3">dream gift</option>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <button type="button" class="ghost-btn" id="cancelForm">cancel</button>
+      <button type="submit" class="add-btn">add to list</button>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="claimOverlay">
+  <form class="claim-form" id="claimForm">
+    <h2 class="form-title">claim this gift</h2>
+    <p class="claim-sub">your name is only shown to other guests, never to the list owner.</p>
+    <label>your name
+      <input type="text" id="claimName" required placeholder="so other guests know it's taken" />
+    </label>
+    <div class="form-actions">
+      <button type="button" class="ghost-btn" id="cancelClaim">cancel</button>
+      <button type="submit" class="add-btn">confirm claim</button>
+    </div>
+  </form>
+</div>
+
+<script src="store.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
