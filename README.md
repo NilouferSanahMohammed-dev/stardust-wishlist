@@ -10,6 +10,14 @@ There's a toggle at the top: "this is my wishlist." Click it and claim info disa
 
 I want to be upfront about the limitation here: this is a front-end project with no real backend by default, so the claim data technically lives in the same place as everything else. It's hidden from the owner's view, not cryptographically locked away. For a family gift exchange among people who aren't trying to peek, that's genuinely enough. If you want it locked down properly for a bigger group, see the "sharing across devices" section below, since a real backend gives you an actual place to enforce that.
 
+## How it works, in plain English
+
+- Load the wish list from `localStorage` (or three sample wishes if nothing's saved yet) and draw each one as a card in a starry layout
+- Clicking "claim" on a wish marks it claimed and remembers who by, if a name was given
+- Toggling "this is my wishlist" hides all claim info from the current view, so the owner only ever sees a plain list, not who's taken what
+- Adding a wish just pushes a new entry onto the saved list and re-renders the grid
+- The starfield in the background is a bunch of small dots given random positions and a slow twinkle animation once, on load
+
 ## Running it
 
 Open `index.html` in a browser, or serve the folder:
